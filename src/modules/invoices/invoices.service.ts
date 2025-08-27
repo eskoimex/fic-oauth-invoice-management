@@ -38,7 +38,7 @@ export class InvoicesService {
 
   async fetchInvoices(companyId: string): Promise<any[]> {
     if (!companyId) throw new BadRequestException('company_id is required');
-    const token = await this.auth.getValidAccessToken(companyId);
+    const token = ''//await this.auth.getValidAccessToken(companyId);
     const url = `${this.base}/c/${companyId}/issued_documents/invoices`;
     const { data } = await firstValueFrom(
       this.http.get(url, {
