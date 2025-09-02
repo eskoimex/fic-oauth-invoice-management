@@ -107,7 +107,9 @@ export class AuthService {
   }
 
   async getValidAccessToken(userId: string): Promise<string> {
+    console.log("userId", userId)
     const token = await this.prisma.token.findUnique({ where: { userId } });
+    console.log("token record", token)
     if (!token) throw new Error('No token found for user');
 
     const isExpired = new Date() >= token.expiresAt;
@@ -128,14 +130,6 @@ export class AuthService {
 
    async getCompanies(accessToken: string) {
      const url = 'https://api-v2.fattureincloud.it/user/companies';
-
-    // const response = await firstValueFrom(
-    //   this.http.get(url, {
-    //     headers: { Authorization: `Bearer ${accessToken}` },
-    //   }),
-    // );
-
-    // return response.data.data;
      const resp = await this.http.axiosRef.get(url, {
       headers: { Authorization: `Bearer ${accessToken}` }
     });
